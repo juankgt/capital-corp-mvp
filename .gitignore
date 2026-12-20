@@ -1,0 +1,5 @@
+*.docx
+._*
+~$*
+.DS_Store
+Presentacion*.html
