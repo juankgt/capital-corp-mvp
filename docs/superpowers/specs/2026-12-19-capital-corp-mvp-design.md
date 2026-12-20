@@ -27,9 +27,9 @@ Sitio estático de una sola página (`index.html` + `css/style.css` + `js/app.js
 - **Paleta**: dorado/amarillo `#ffd301` (acento de marca, viene del logo), azul `#3784c5`/`#428bca` (secundario), navy/negro para header y footer, blanco de fondo.
 - **Logo**: marca "C" dorada + wordmark "CAPITAL" (recreado en SVG/CSS a partir del logo real descargado, con fallback de texto si no carga).
 - **Header/nav**: Inicio, Nosotros, Corredores, Propiedades, Servicios, Contacto.
-- **Hero**: buscador simulado (Venta / Alquiler / Anticrético + tipo de inmueble), con CTA para abrir el chat.
-- **Sección Propiedades**: grid de 10 tarjetas con filtro por operación (Venta/Alquiler/Anticrético) y tipo (Casa, Departamento, Terreno, Oficina, Local Comercial). Cada tarjeta: foto, título, precio, zona, m², dormitorios/baños, botón "Agendar visita" (abre el chat precargado con esa propiedad).
-- **Detalle de propiedad**: al hacer click en una tarjeta se expande/abre un panel o sección con galería (1-3 fotos de stock), descripción, specs completas, corredor asignado (demo) y botón de agendar.
+- **Hero**: buscador simulado (Venta / Alquiler + tipo de inmueble), con CTA para abrir el chat. Anticrético no es un filtro del buscador/grid (ninguna de las 10 propiedades es anticrético); se mantiene únicamente como tema de FAQ que Sofía explica en el chat y deriva a WhatsApp.
+- **Sección Propiedades**: grid de 10 tarjetas con filtro por operación (Venta/Alquiler) y tipo (Casa, Departamento, Terreno, Oficina, Local Comercial). Cada tarjeta: foto, título, precio, zona, m², dormitorios/baños, botón "Agendar visita" (abre el chat precargado con esa propiedad).
+- **Detalle de propiedad**: al hacer click en una tarjeta se abre un modal overlay (mismo patrón que el modal admin de Clínica Los Ángeles) con galería (1-3 fotos de stock), descripción, specs completas, corredor asignado (demo) y botón de agendar.
 - **Sección Nosotros**: texto real adaptado (11 socios fundadores, afiliados a CAINCRUZ Nº R-115, Santa Cruz de la Sierra).
 - **Sección Corredores**: 4-5 corredores demo con nombre, foto (avatar iniciales, como en Clínica Los Ángeles), zona asignada.
 - **Sección Servicios**: Compra y venta, Alquiler, Anticrético, Administración de propiedades, Asesoramiento en inversiones, Formación de corredores (igual a los servicios reales publicados).
@@ -62,13 +62,13 @@ Mismo patrón técnico que "Ángela" en Clínica Los Ángeles: motor de reglas e
 **Capacidades:**
 
 1. **FAQ**: servicios de CAPITAL, cómo funciona el anticrético en Bolivia (explicación general), zonas que cubre, horarios/contacto, derivación a WhatsApp real.
-2. **Clasificación de contacto**: detecta si el usuario es comprador, arrendatario, propietario (vende/arrienda/administración) o inversionista, y pregunta tipo de inmueble, zona y presupuesto — igual que la tabla de calificación del informe comercial.
+2. **Clasificación de contacto**: detecta si el usuario es comprador, arrendatario, propietario (vende/arrienda/administración) o inversionista, y pregunta tipo de inmueble, zona y presupuesto — igual que la tabla de calificación del informe comercial. La rama "propietario" (quiere publicar/vender/alquilar su inmueble, o es cliente de administración) no tiene flujo de publicación en este MVP: Sofía recoge los datos básicos y deriva a WhatsApp real para que un corredor humano continúe.
 3. **Búsqueda de propiedades en el chat**: filtra las 10 propiedades cargadas por operación/tipo/zona/presupuesto aproximado y las presenta como opciones rápidas con botón "Agendar visita".
 4. **Agendar visita**: propiedad → fecha (próximos días hábiles) → hora disponible (simulada, con huecos ya "ocupados" determinísticos como en Clínica Los Ángeles) → nombre → WhatsApp → resumen → confirmación. Asigna el corredor demo de esa propiedad/zona.
 5. **Ver / cancelar / reagendar** visitas por número de WhatsApp (busca en `localStorage`).
 6. **Recordatorio simulado** 24h antes (botón que dispara un toast estilo notificación de WhatsApp, no un envío real).
 7. **Derivación a humano**: botón que abre WhatsApp real de CAPITAL para casos complejos (negociación, temas legales), igual que la recomendación del informe de "separar lo complejo de lo simple".
-8. **Panel admin oculto** (como en Clínica Los Ángeles): ver visitas registradas en esta demo y botón de reset.
+8. **Panel admin discreto** (enlace de bajo perfil en el footer, como en Clínica Los Ángeles): ver visitas registradas en esta demo y botón de reset.
 
 No se promete disponibilidad en tiempo real, integración CRM real, ni asesoría legal/financiera — coherente con la sección "Lo que NO debemos prometer todavía" del informe comercial.
 
@@ -81,10 +81,16 @@ No se promete disponibilidad en tiempo real, integración CRM real, ni asesoría
 
 ## 6. Despliegue
 
-- Build/push de la imagen o despliegue vía Coolify (ya hay sesión abierta en Kapture) apuntando a este Dockerfile — mismo mecanismo ya usado o disponible para Clínica Los Ángeles.
-- Verificación de estado del VPS vía `ssh conexiscorp-vps` antes de desplegar.
-- Exposición pública vía **Cloudflare Tunnel** (no registro DNS tipo A) enrutando `capitalcorp.conexiscorp.com` → contenedor en el VPS. Configuración en el dashboard de Cloudflare (sesión abierta en Kapture).
-- No se expone ningún dato real de CAPITAL más allá de lo ya público (logo, textos institucionales, contacto); las propiedades son datos de mercado reencuadrados para la demo, no inventario confirmado por CAPITAL.
+Mecanismo confirmado por inspección directa del VPS (`ssh conexiscorp-vps`), replicando el patrón ya usado para Clínica Los Ángeles (`cla.conexiscorp.com`, proyecto Coolify `clinica-los-angeles-demo`):
+
+1. **Repositorio**: push del repo local a un repo nuevo en GitHub (`juankgt/capital-corp-mvp`, privado) vía `gh repo create`. Coolify despliega leyendo de un repo git, no de archivos sueltos.
+2. **Coolify**: crear un proyecto/aplicación nueva tipo "Dockerfile" en Coolify (API en `http://2.24.193.1:8000`, sesión abierta en Kapture) apuntando a ese repo, build pack Dockerfile. No hace falta configurar dominio TLS en Coolify/Traefik para este sitio (la exposición pública es vía Cloudflare Tunnel, no vía Traefik), pero se deja el dominio `capitalcorp.conexiscorp.com` anotado en el recurso por prolijidad.
+3. **Red docker**: el contenedor desplegado queda en la red `coolify` (bridge), con una IP interna asignada por Docker (ej. `172.16.1.x`) — se obtiene con `docker inspect` tras el deploy.
+4. **Cloudflare Tunnel**: el túnel ya existe y corre como servicio systemd (`cloudflared.service`) en el VPS, con reglas de ingress en `/etc/cloudflared/config.yml` (una por subdominio, apuntando a `http://<ip-interna>:<puerto>`, igual que la entrada ya existente `cla.conexiscorp.com -> http://172.16.1.26:80`). Se agrega una entrada nueva `capitalcorp.conexiscorp.com -> http://<ip-del-contenedor>:80` antes de la regla catch-all `http_status:404`, y se recarga el servicio (`systemctl reload cloudflared` o restart si reload no aplica cambios de ingress).
+5. **Verificación**: `curl` al endpoint público y revisión visual antes de dar por terminado.
+6. No se expone ningún dato real de CAPITAL más allá de lo ya público (logo, textos institucionales, contacto); las propiedades son datos de mercado reencuadrados para la demo, no inventario confirmado por CAPITAL.
+
+Riesgo conocido y aceptado: la IP interna del contenedor puede cambiar si Coolify recrea el contenedor en un futuro re-deploy, lo que requeriría actualizar la regla de `cloudflared` — mismo riesgo operativo que ya existe hoy para `cla.conexiscorp.com`, no se resuelve en este MVP.
 
 ## 7. Fuera de alcance (explícito)
 
