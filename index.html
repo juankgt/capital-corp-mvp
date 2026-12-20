@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAPITAL Corporación Inmobiliaria — Prototipo de atención digital (Conexis Corp)</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Cinta de prototipo -->
+<div class="demo-ribbon">
+  <span>🧪 Prototipo interactivo — no es el sitio oficial de CAPITAL Corporación Inmobiliaria · elaborado por <strong>Conexis Corp</strong> para presentar la propuesta de atención digital y agente IA</span>
+  <button class="demo-ribbon__close" id="closeRibbon" aria-label="Cerrar aviso">✕</button>
+</div>
+
+<!-- HEADER -->
+<header class="site-header" id="siteHeader">
+  <div class="container header__inner">
+    <a href="#inicio" class="brand">
+      <span class="brand__mark">C</span>
+      <span class="brand__text">CAPITAL<br><small>Corporación Inmobiliaria</small></span>
+    </a>
+
+    <nav class="nav" id="mainNav">
+      <a href="#inicio">Inicio</a>
+      <a href="#propiedades">Propiedades</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#corredores">Corredores</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="header__actions">
+      <a class="header__phone" href="https://wa.me/59174166111" target="_blank" rel="noopener">
+        <span class="ico">💬</span> +591 74166111
+      </a>
+      <button class="btn btn--primary" id="btnOpenChatHeader">
+        <span class="btn-label-full">Agendar una visita</span>
+        <span class="btn-label-short">Agendar</span>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="container hero__inner">
+      <div class="hero__copy fade-up">
+        <span class="eyebrow">SANTA CRUZ DE LA SIERRA, BOLIVIA</span>
+        <h1>Encuentra tu próxima propiedad con <em>CAPITAL</em></h1>
+        <p class="hero__lead">
+          Más de <strong>11 socios fundadores</strong> y una red de corredores afiliados a la
+          <strong>Cámara de Inmobiliarias de Santa Cruz (CAINCRUZ Nº R-115)</strong>, especializados en
+          compra, venta, alquiler, anticrético, administración de propiedades e inversión inmobiliaria.
+        </p>
+
+        <div class="search-widget fade-up" style="--delay:1">
+          <div class="search-widget__tabs" id="searchTabs">
+            <button class="is-active" data-op="Venta">Venta</button>
+            <button data-op="Alquiler">Alquiler</button>
+          </div>
+          <div class="search-widget__row">
+            <select id="searchType">
+              <option value="">Tipo de inmueble</option>
+              <option>Casa</option>
+              <option>Departamento</option>
+              <option>Terreno</option>
+              <option>Oficina</option>
+              <option>Local Comercial</option>
+            </select>
+            <select id="searchZone">
+              <option value="">Zona</option>
+              <option>Urubó</option>
+              <option>Zona Norte</option>
+              <option>Las Palmas</option>
+              <option>Zona Sur</option>
+              <option>Equipetrol</option>
+              <option>Zona Oeste</option>
+            </select>
+            <button class="btn btn--primary" id="btnSearch">🔎 Buscar</button>
+          </div>
+        </div>
+
+        <p class="hero__note">Prueba el nuevo asistente <strong>Sofía</strong>: resuelve dudas sobre servicios, zonas y anticrético, busca propiedades y agenda, reprograma o cancela una visita — las 24 horas.</p>
+      </div>
+
+      <div class="hero__stats fade-up" style="--delay:2">
+        <div class="stat"><span class="stat__num">10</span><span class="stat__label">Propiedades activas (demo)</span></div>
+        <div class="stat"><span class="stat__num">11</span><span class="stat__label">Socios fundadores</span></div>
+        <div class="stat"><span class="stat__num">R-115</span><span class="stat__label">Afiliados a CAINCRUZ</span></div>
+        <div class="stat"><span class="stat__num">24/7</span><span class="stat__label">Atención con Sofía</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROPIEDADES -->
+  <section class="section" id="propiedades">
+    <div class="container">
+      <div class="section__head fade-up">
+        <span class="eyebrow eyebrow--dark">PROPIEDADES</span>
+        <h2>Inventario activo en Santa Cruz de la Sierra</h2>
+        <p>10 propiedades reales del mercado de Santa Cruz, cargadas para esta demo. Filtra y toca "Agendar visita" para hablar con Sofía.</p>
+      </div>
+
+      <div class="prop-filters fade-up">
+        <div class="prop-filters__group" id="filterOp">
+          <button data-op="" class="is-active">Todas</button>
+          <button data-op="Venta">Venta</button>
+          <button data-op="Alquiler">Alquiler</button>
+        </div>
+        <div class="prop-filters__group" id="filterType">
+          <button data-type="" class="is-active">Todos los tipos</button>
+          <button data-type="Casa">Casa</button>
+          <button data-type="Departamento">Departamento</button>
+          <button data-type="Terreno">Terreno</button>
+          <button data-type="Oficina">Oficina</button>
+          <button data-type="Local Comercial">Local Comercial</button>
+        </div>
+      </div>
+
+      <div class="grid grid--props" id="propsGrid"><!-- JS --></div>
+    </div>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section class="section section--alt" id="nosotros">
+    <div class="container nosotros__inner">
+      <div class="fade-up">
+        <span class="eyebrow eyebrow--dark">NOSOTROS</span>
+        <h2>Consultoría e intermediación inmobiliaria en Santa Cruz</h2>
+        <p>
+          Somos una empresa de servicios de consultoría e intermediación inmobiliaria establecida en el
+          mercado de Santa Cruz, Bolivia, con un alto enfoque en el cliente y un modelo de negocio desarrollado
+          por sus 11 socios fundadores, todos ellos corredores inmobiliarios experimentados. Desde nuestra
+          constitución estamos afiliados a la Cámara de Inmobiliarias de Santa Cruz — CAINCRUZ, con el Nº R-115.
+        </p>
+        <ul class="checklist">
+          <li>Red de corredores especializados por zona y tipo de operación.</li>
+          <li>Compra, venta, alquiler, anticrético, administración e inversión bajo un mismo equipo.</li>
+          <li>Afiliados a CAINCRUZ y presentes en Santa Cruz de la Sierra.</li>
+          <li>Atención digital 24/7 con el asistente virtual Sofía.</li>
+        </ul>
+      </div>
+      <div class="nosotros__panel fade-up" style="--delay:1">
+        <h3>¿Sabías que...?</h3>
+        <p>Hoy el sitio web oficial de CAPITAL no tiene ni una sola propiedad publicada en Venta, Alquiler o
+        Anticrético, y no existe una forma de saber qué corredor debe atender cada consulta. Este prototipo
+        muestra cómo se vería la experiencia del cliente con inventario real cargado y el agente de Conexis Corp
+        ya en funcionamiento.</p>
+        <button class="btn btn--primary" id="btnOpenChatNosotros">Probar el asistente ahora</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORREDORES -->
+  <section class="section" id="corredores">
+    <div class="container">
+      <div class="section__head fade-up">
+        <span class="eyebrow eyebrow--dark">CORREDORES INMOBILIARIOS</span>
+        <h2>Nuestro equipo por zona</h2>
+        <p>Directorio demo — cada propiedad llega al corredor correcto según su zona y tipo de operación.</p>
+      </div>
+      <div class="grid grid--brokers" id="brokersGrid"><!-- JS --></div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="section section--alt" id="servicios">
+    <div class="container">
+      <div class="section__head fade-up">
+        <span class="eyebrow eyebrow--dark">SERVICIOS INMOBILIARIOS</span>
+        <h2>Un equipo completo para cada tipo de operación</h2>
+        <p>Toca cualquier zona para preguntarle a Sofía por propiedades disponibles o para agendar una visita.</p>
+      </div>
+
+      <div class="grid grid--services">
+        <div class="card card--service fade-up">
+          <span class="card__icon">🏡</span>
+          <h3>Compra y venta</h3>
+          <p>Intermediación completa para comprar o vender tu propiedad en Santa Cruz.</p>
+        </div>
+        <div class="card card--service fade-up">
+          <span class="card__icon">🔑</span>
+          <h3>Alquiler</h3>
+          <p>Oferta, verificación del inquilino, firma de contrato y entrega bajo inventario.</p>
+        </div>
+        <div class="card card--service fade-up">
+          <span class="card__icon">📜</span>
+          <h3>Anticrético</h3>
+          <p>Te orientamos sobre cómo funciona el anticrético en Bolivia y qué propiedades aplican.</p>
+        </div>
+        <div class="card card--service fade-up">
+          <span class="card__icon">🏢</span>
+          <h3>Administración de propiedades</h3>
+          <p>Gestión administrativa y financiera, mantenimiento y reportes periódicos a propietarios.</p>
+        </div>
+        <div class="card card--service fade-up">
+          <span class="card__icon">📈</span>
+          <h3>Asesoramiento en inversiones</h3>
+          <p>Identificamos oportunidades de inversión inmobiliaria según tu objetivo y horizonte.</p>
+        </div>
+        <div class="card card--service fade-up">
+          <span class="card__icon">🎓</span>
+          <h3>Formación de corredores</h3>
+          <p>Programas y talleres para corredores que quieren sumarse a nuestra red.</p>
+        </div>
+      </div>
+
+      <div class="chip-grid fade-up" id="zoneChipGrid"><!-- JS --></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="section" id="testimonios">
+    <div class="container">
+      <div class="section__head fade-up">
+        <span class="eyebrow eyebrow--dark">TESTIMONIOS (ilustrativos, para esta demo)</span>
+        <h2>Lo que podrían decir nuestros clientes</h2>
+      </div>
+      <div class="grid grid--testi">
+        <blockquote class="testi fade-up">
+          <p>"Agendé la visita a un departamento en Equipetrol por el chat de la web, sin llamar a nadie."</p>
+          <cite>— Cliente, Santa Cruz de la Sierra</cite>
+        </blockquote>
+        <blockquote class="testi fade-up">
+          <p>"Sofía me explicó cómo funciona el anticrético antes de hablar con un corredor."</p>
+          <cite>— Cliente, Santa Cruz de la Sierra</cite>
+        </blockquote>
+        <blockquote class="testi fade-up">
+          <p>"Reagendé mi visita a una casa en Urubó desde el celular en menos de un minuto."</p>
+          <cite>— Cliente, Santa Cruz de la Sierra</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="section section--alt" id="contacto">
+    <div class="container contacto__inner">
+      <div class="fade-up">
+        <span class="eyebrow eyebrow--dark">CONTACTO</span>
+        <h2>Visítanos o escríbenos</h2>
+
+        <div class="contact-item">
+          <span class="contact-item__ico">📍</span>
+          <div><strong>Visítanos</strong><p>Santa Cruz de la Sierra, Bolivia</p></div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item__ico">💬</span>
+          <div><strong>WhatsApp</strong><p>+591 74166111</p></div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item__ico">✉️</span>
+          <div><strong>Correo</strong><p>contacto@capitalcorp.com.bo</p></div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item__ico">🕒</span>
+          <div><strong>Horario de atención</strong><p>Lunes a viernes: 9:00 a 18:30 · Sábados: 9:00 a 13:00<br>Domingo: cerrado. Sofía responde las 24 horas.</p></div>
+        </div>
+      </div>
+
+      <form class="contact-form fade-up" id="contactForm" style="--delay:1">
+        <h3>Escríbenos</h3>
+        <label>Nombre<input type="text" required placeholder="Tu nombre"></label>
+        <label>Teléfono / WhatsApp<input type="tel" required placeholder="+591 ..."></label>
+        <label>Mensaje<textarea required placeholder="¿En qué te podemos ayudar?"></textarea></label>
+        <button type="submit" class="btn btn--primary">Enviar mensaje</button>
+        <p class="contact-form__hint">En este prototipo, este mensaje también lo puedes enviar hablando directo con Sofía, la asistente virtual.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer__inner">
+    <div>
+      <div class="brand brand--footer">
+        <span class="brand__mark">C</span>
+        <span>CAPITAL<br><small>Corporación Inmobiliaria</small></span>
+      </div>
+      <p>Consultoría e intermediación inmobiliaria en Santa Cruz de la Sierra. Afiliados a CAINCRUZ Nº R-115.</p>
+    </div>
+    <div>
+      <h4>Navegación</h4>
+      <a href="#inicio">Inicio</a><a href="#propiedades">Propiedades</a><a href="#nosotros">Nosotros</a>
+      <a href="#corredores">Corredores</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a>
+    </div>
+    <div>
+      <h4>Síguenos</h4>
+      <a href="https://www.facebook.com/capitalcorpbo" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/capitalcorpbo" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://bo.linkedin.com/company/capitalcorpbo" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://wa.me/59174166111" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div>
+      <h4>Vista interna (demo)</h4>
+      <button class="link-btn" id="btnOpenAdmin">📋 Visitas registradas por el agente</button>
+      <button class="link-btn" id="btnResetDemo">♻️ Reiniciar datos de la demo</button>
+    </div>
+  </div>
+  <div class="container footer__legal">
+    <p>Prototipo de demostración (MVP) elaborado por <strong>Conexis Corp</strong> (filial de SkaleStack Partners LLC) para presentar la propuesta de atención digital a CAPITAL Corporación Inmobiliaria. No es el sitio web oficial de CAPITAL ni sustituye su contenido legal. Las propiedades mostradas son datos de mercado reencuadrados para esta demo y no inventario confirmado por CAPITAL.</p>
+  </div>
+</footer>
+
+<!-- ===================== WIDGET DEL AGENTE ===================== -->
+<div class="chat-fab-wrap">
+  <div class="chat-fab__bubble" id="fabBubble">¿Buscas una propiedad? Pregúntame 👋</div>
+  <button class="chat-fab" id="chatFab" aria-label="Abrir asistente virtual Sofía">
+    <span class="chat-fab__icon">💬</span>
+    <span class="chat-fab__dot" id="fabDot"></span>
+  </button>
+</div>
+
+<div class="chat-panel" id="chatPanel" role="dialog" aria-modal="true" aria-label="Asistente virtual Sofía">
+  <div class="chat-panel__header">
+    <div class="chat-panel__who">
+      <span class="chat-avatar">S</span>
+      <div>
+        <strong>Sofía</strong>
+        <span class="chat-status"><span class="chat-status__dot"></span>Asistente virtual · CAPITAL Corporación Inmobiliaria</span>
+      </div>
+    </div>
+    <button class="chat-panel__close" id="chatClose" aria-label="Cerrar chat">✕</button>
+  </div>
+
+  <div class="chat-panel__body" id="chatBody" aria-live="polite"></div>
+
+  <div class="chat-panel__quickrow" id="chatQuickRow"></div>
+
+  <form class="chat-panel__input" id="chatForm">
+    <input type="text" id="chatInput" placeholder="Escribe tu mensaje..." autocomplete="off">
+    <button type="submit" aria-label="Enviar">➤</button>
+  </form>
+</div>
+
+<!-- Overlay detalle de propiedad -->
+<div class="modal-overlay" id="propertyOverlay">
+  <div class="modal modal--property" role="dialog" aria-modal="true" aria-label="Detalle de propiedad">
+    <div class="modal__head">
+      <h3 id="propertyModalTitle">Propiedad</h3>
+      <button class="modal__close" id="propertyClose" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="modal__body" id="propertyModalBody"></div>
+  </div>
+</div>
+
+<!-- Overlay visitas (admin demo) -->
+<div class="modal-overlay" id="adminOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Visitas registradas">
+    <div class="modal__head">
+      <h3>📋 Visitas registradas por el agente</h3>
+      <button class="modal__close" id="adminClose" aria-label="Cerrar">✕</button>
+    </div>
+    <p class="modal__hint">Así es como cada conversación del agente se convierte en un registro listo para AgenticCRM (Fase 2 de la propuesta). Datos guardados solo en este navegador.</p>
+    <div class="modal__body" id="adminBody"></div>
+  </div>
+</div>
+
+<!-- Contenedor de notificaciones tipo WhatsApp simuladas -->
+<div class="toast-stack" id="toastStack"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
